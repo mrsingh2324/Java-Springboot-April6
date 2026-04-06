@@ -1,0 +1,54 @@
+# ================================================================
+# PRODUCT SERVICE CONFIGURATION
+# ================================================================
+# This file shows both DB configurations side by side so students
+# can clearly see what changes when migrating H2 → Cassandra
+# ================================================================
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: product-service
+
+  # ============================================================
+  # PHASE 1: H2 IN-MEMORY DB (Traditional Relational Approach)
+  # Simple setup, great for dev, but doesn't scale horizontally
+  # ============================================================
+  datasource:
+    url: jdbc:h2:mem:productdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop       # Auto creates tables from @Entity
+    show-sql: true                 # Shows the generated SQL — great for teaching
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  h2:
+    console:
+      enabled: true               # Visit http://localhost:8081/h2-console
+      path: /h2-console
+
+  # ============================================================
+  # PHASE 2: ASTRADB / CASSANDRA (High-Scale NoSQL)
+  # Just change active profile or swap these settings in!
+  # ============================================================
+  # cassandra:
+  #   keyspace-name: product_keyspace
+  #   schema-action: CREATE_IF_NOT_EXISTS   # Like ddl-auto: create
+  #   request:
+  #     timeout: 10s
+  #   connection:
+  #     connect-timeout: 10s
+  #     init-query-timeout: 10s
+  #
+  # datastax.astra:
+  #   secure-connect-bundle: classpath:secure-connect-your-db.zip
+  #
+  # spring.cassandra:
+  #   username: your-astra-client-id
+  #   password: your-astra-client-secret
